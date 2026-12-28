@@ -1,0 +1,33 @@
+ [package]
+ name = "taiga-rs"
+ version = "2.0.0"
+ edition = "2021"
+ license = "GPL-3.0-only"
+ repository = "https://github.com/a2z453/taiga-rs"
+ publish = false
+
+ [dependencies]
+ eframe = "0.31.1"
+ egui = "0.31.1"
+ egui_extras = { version = "0.31.1", features = ["all_loaders"] }
+ image = { version = "0.25", features = ["jpeg", "png", "webp"] }
+ serde = { version = "1.0", features = ["derive"] }
+ serde_json = "1.0"
+ reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+ chrono = { version = "0.4", features = ["serde"] }
+ sysinfo = "0.33.1"
+ directories = "5.0"
+ open = "5.3"
+ anitomy-ng = "1.0.10"
+rfd = "0.15"
+egui_commonmark = "0.20"
+rodio = "0.20"
+discord-rich-presence = "1.2.0"
+
+[target.'cfg(windows)'.dependencies]
+raw-window-handle = "0.6.2"
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_System_LibraryLoader", "Win32_Graphics_Gdi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+[build-dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "ico"] }
+winresource = { version = "0.1.34", default-features = false }
